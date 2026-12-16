@@ -259,6 +259,15 @@ footer{background:#000;padding:25px 4vw;display:flex;justify-content:space-betwe
   position:absolute;left:50%;top:50%;transform:translate(-50%,-48%);
   width:min(1360px,90vw,calc((86vh - 130px) * 1.8));height:auto;z-index:4;pointer-events:auto;
 }
+.lgm{pointer-events:none}
+.lgm svg{display:block;width:100%;height:auto;overflow:visible}
+.lgm .strk{transition:opacity .55s var(--ease),fill .55s var(--ease)}
+.lgm.seq .strk{opacity:.15}
+.lgm.seq .strk.lit{opacity:1;fill:#E8732A}
+@media(prefers-reduced-motion:reduce){.lgm.seq .strk{opacity:1}}
+/* contact: large faint watermark behind the headline */
+.contact-bg{position:absolute;top:50%;right:-4%;transform:translateY(-50%);width:min(660px,56vw);opacity:.12;z-index:0}
+.contact .container{position:relative;z-index:2}
 .hero-program-window{
   position:relative;background:rgba(8,8,8,.94);
   border:1px solid rgba(255,255,255,.17);
@@ -2119,6 +2128,7 @@ html[data-theme="dark"] .nav-link:hover {
 <!-- CONTACT -->
 <section class="contact" id="contact">
  <canvas class="cam3d" id="cam3d" aria-hidden="true"></canvas>
+ <div class="lgm contact-bg" data-logo aria-hidden="true"></div>
  <div class="container">
   <div class="mono orange r-up">LET'S MAKE SOMETHING</div>
   <h2 data-par="0.06">WHAT ARE<br><span>WE</span><br>MAKING?</h2>
@@ -4126,6 +4136,42 @@ html[data-theme="dark"] .gstack-card .gstack-top {
       };
     });
     window.openLightbox(list, idx, 'SWAGATH GALLERY');
+  });
+})();
+</script>
+
+<script id="fazal-logo-letters">
+(function(){
+  var LOGO='<svg xmlns="http://www.w3.org/2000/svg" viewBox="36 36 200 226" aria-hidden="true">'
+    +'<path class="strk s-top" fill="#E8732A" d="M51.2 61.0 L224.0 51.5 L224.0 48.5 L38.0 39.0 Z"/>'
+    +'<path class="strk s-stem" fill="#E8732A" d="M161.8 51.6 L53.9 252.7 L58.1 255.3 L196.8 51.8 Z"/>'
+    +'<path class="strk s-mid" fill="#E8732A" d="M114.0 160.0 L232.0 151.5 L232.0 148.5 L102.0 140.0 Z"/>'
+    +'<path class="strk s-arm" fill="#17181B" d="M182.6 67.9 L221.5 182.2 L222.5 181.8 L188.4 66.1 Z"/>'
+    +'<path class="strk s-foot" fill="#17181B" d="M67.1 253.6 L124.0 250.0 L124.0 249.0 L66.9 247.6 Z"/>'
+    +'</svg>';
+  document.querySelectorAll('[data-logo]').forEach(function(s){ s.innerHTML=LOGO; });
+  var marks=document.querySelectorAll('.lgm'); if(!marks.length) return;
+  var reduceM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  /* F, A, Z, A, L spelled by the monogram's own strokes */
+  var SEQ=[['top','stem','mid'],['stem','arm','mid'],['top','stem','foot'],['stem','arm','mid'],['stem','foot']];
+  marks.forEach(function(m,idx){
+    var S={top:m.querySelector('.s-top'),stem:m.querySelector('.s-stem'),mid:m.querySelector('.s-mid'),arm:m.querySelector('.s-arm'),foot:m.querySelector('.s-foot')};
+    var all=['top','stem','mid','arm','foot'].map(function(k){return S[k];}).filter(Boolean);
+    if(all.length<5 || reduceM) return;
+    var i=0, t=null, running=false;
+    function clearLit(){ all.forEach(function(p){ p.classList.remove('lit'); }); }
+    function step(){
+      m.classList.add('seq'); clearLit();
+      SEQ[i].forEach(function(k){ if(S[k]) S[k].classList.add('lit'); });
+      i++;
+      if(i>=SEQ.length){ i=0; t=setTimeout(function(){ m.classList.remove('seq'); clearLit(); t=setTimeout(step,1700); },900); }
+      else { t=setTimeout(step,840); }
+    }
+    function start(){ if(running)return; running=true; t=setTimeout(step,700+idx*260); }
+    function stop(){ running=false; if(t){clearTimeout(t); t=null;} m.classList.remove('seq'); clearLit(); i=0; }
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(en){ en.forEach(function(e){ if(e.isIntersecting) start(); else stop(); }); },{threshold:.05}).observe(m);
+    } else start();
   });
 })();
 </script>
