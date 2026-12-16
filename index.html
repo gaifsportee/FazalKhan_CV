@@ -155,6 +155,7 @@ footer{background:#000;padding:25px 4vw;display:flex;justify-content:space-betwe
 .growth-metrics{display:grid;grid-template-columns:repeat(3,1fr);border:2px solid #111;border-top:0}
 .growth-metrics>div{padding:25px;border-right:2px solid #111}.growth-metrics>div:last-child{border-right:0}
 .growth-metrics .from{display:block;color:#777;font:11px var(--mono);text-decoration:line-through}
+.growth-metrics .from.lead{text-decoration:none;color:#999;letter-spacing:.06em}
 .growth-metrics strong{display:block;font-size:clamp(45px,6vw,80px);line-height:.8;letter-spacing:-.07em;margin-top:10px}
 .growth-metrics small{display:block;margin-top:15px;font:10px var(--mono);text-transform:uppercase}
 .compare-caption{display:flex;justify-content:space-between;margin-top:12px;color:#555}
@@ -360,22 +361,37 @@ footer{background:#000;padding:25px 4vw;display:flex;justify-content:space-betwe
 /* mobile accordion */
 .map-mobile{display:none}
 /* ===== SWAGATH phased chart (on white case bg) ===== */
-.metric-toggle{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
-.metric-toggle .mbtn{border:2px solid #111;background:transparent;color:#111;padding:11px 15px;font:10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:.2s var(--ease)}
-.metric-toggle .mbtn:hover{background:#1111}
-.metric-toggle .mbtn.active{background:#111;color:var(--white)}
-.phase-chart{display:grid;grid-template-columns:repeat(4,1fr);gap:0;height:min(46vh,430px);border-top:2px solid #111;border-bottom:2px solid #111;margin-top:34px}
-.phase-chart .col{position:relative;display:flex;flex-direction:column;border-right:2px solid #111}
-.phase-chart .col:last-child{border-right:0}
-.phase-chart .plot{flex:1;display:flex;align-items:flex-end;padding:34px clamp(8px,1.6vw,26px) 0}
-.phase-chart .barfill{position:relative;width:100%;height:0;background:#111;transition:height 1s var(--ease)}
-.phase-chart .col.opt .barfill{background:var(--orange)}
-.phase-chart .val{position:absolute;left:0;right:0;top:-27px;text-align:center;font:800 clamp(15px,2vw,25px)/1 var(--sans);letter-spacing:-.04em;color:#111;opacity:0;transition:opacity .5s .25s var(--ease)}
-.phase-chart .col.shown .val{opacity:1}
-.phase-chart .xl{padding:14px clamp(8px,1.6vw,26px) 18px}
-.phase-chart .xl b{display:block;font:800 14px/1 var(--sans);letter-spacing:-.02em;text-transform:uppercase}
-.phase-chart .xl span{display:block;margin-top:6px;font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#777}
-.phase-chart .col.opt .xl b{color:var(--orange)}
+.metric-toggle{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:34px}
+.metric-toggle .mbtn{position:relative;display:flex;flex-direction:column;gap:9px;min-width:168px;flex:1 1 168px;max-width:230px;border:2px solid #111;background:transparent;color:#111;padding:14px 16px 15px;text-align:left;cursor:pointer;overflow:hidden;transition:transform .22s var(--ease),background .22s,color .22s,box-shadow .22s}
+.metric-toggle .mbtn .mk{display:flex;align-items:center;gap:7px;font:9px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#9a927f}
+.metric-toggle .mbtn b{font:800 15px/1 var(--sans);letter-spacing:-.01em;text-transform:uppercase}
+.metric-toggle .mbtn em{font:11px/1 var(--mono);font-style:normal;letter-spacing:.04em;color:#D8321B}
+.metric-toggle .mbtn::after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#D8321B;transform:scaleY(0);transform-origin:bottom;transition:transform .26s var(--ease)}
+.metric-toggle .mbtn:hover{transform:translateY(-3px);box-shadow:6px 6px 0 rgba(17,17,17,.12)}
+.metric-toggle .mbtn:hover::after{transform:scaleY(1)}
+.metric-toggle .mbtn.active{background:#111;color:var(--white);box-shadow:7px 7px 0 var(--orange)}
+.metric-toggle .mbtn.active::after{transform:scaleY(1)}
+.metric-toggle .mbtn.active .mk{color:#ffffff8c}
+.metric-toggle .mbtn.active em{color:#fff}
+.trajectory{position:relative;width:100%;margin-top:34px;border-top:2px solid #111;border-bottom:2px solid #111}
+.trajectory svg{display:block;width:100%;height:auto;overflow:visible}
+.tr-base{stroke:#111;stroke-width:2}
+.tr-area{fill:#111;opacity:0;transition:opacity 1s .45s var(--ease)}
+.trajectory.go .tr-area{opacity:.08}
+.tr-line{fill:none;stroke:#111;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transition:stroke-dashoffset 1.35s var(--ease)}
+.tr-line.proj{stroke-width:2;stroke-dasharray:3 7;opacity:0;transition:opacity .5s 1.15s var(--ease)}
+.trajectory.go .tr-line.proj{opacity:.55}
+.tr-dot{fill:#EDE7D9;stroke:#111;stroke-width:3;opacity:0;transition:opacity .45s .6s var(--ease)}
+.trajectory.go .tr-dot{opacity:1}
+.tr-dot.peak{stroke:var(--orange);fill:var(--orange)}
+.tr-dot.proj{fill:#EDE7D9;stroke-dasharray:3 2;stroke-width:2}
+.tr-val{font:800 clamp(16px,2.2vw,28px)/1 var(--sans);letter-spacing:-.04em;fill:#111;opacity:0;transition:opacity .5s .7s var(--ease)}
+.tr-val.peak{fill:var(--orange)}
+.trajectory.go .tr-val{opacity:1}
+.tr-cap{font:9px var(--mono);letter-spacing:.12em;fill:#888;opacity:0;transition:opacity .5s .8s var(--ease)}
+.trajectory.go .tr-cap{opacity:1}
+.tr-mon{font:12px var(--mono);letter-spacing:.04em;fill:#9a927f}
+.tr-mon.on{fill:#111;font-weight:700}
 .chart-note{margin-top:22px;max-width:780px;color:#555;letter-spacing:.03em;line-height:1.7;font-size:10px;text-transform:none}
 /* before / after dashboard */
 .ba-block{margin-top:11vh}
@@ -414,12 +430,13 @@ footer{background:#000;padding:25px 4vw;display:flex;justify-content:space-betwe
 @media(max-width:800px){
  .node-workspace{display:none}
  .ba-grid{grid-template-columns:1fr}
- .phase-chart{height:min(52vh,400px)}
- .phase-chart .xl b{font-size:12px}
+ .tr-mon{font-size:15px}
 }
-@media(max-width:480px){
- .phase-chart .val{font-size:15px}
- .phase-chart .xl span{font-size:8px}
+@media(max-width:560px){
+ .tr-mon:not(.q){display:none}
+ .tr-mon{font-size:17px}
+ .tr-val{font-size:16px}
+ .tr-cap{font-size:11px}
 }
 </style>
 
@@ -1971,22 +1988,22 @@ html[data-theme="dark"] .nav-link:hover {
     <div>
      <h3>WATCH THE<br>SYSTEM MOVE.</h3>
     </div>
-    <div class="growth-status mono">56 DAYS · GOOGLE ADS · MEASURED</div>
+    <div class="growth-status mono">JAN-NOV 2026 · GoPOS · MEASURED</div>
    </div>
 
    <div class="metric-toggle" id="metricBtns" role="tablist" aria-label="Metric">
-    <button class="mbtn active" data-m="imp" type="button">Impressions / day</button>
-    <button class="mbtn" data-m="act" type="button">Actions / day</button>
-    <button class="mbtn" data-m="ctr" type="button">Click-through rate</button>
+    <button class="mbtn active" data-m="rev" type="button" role="tab"><span class="mk">01 · PLN / month</span><b>Monthly sales</b><em>+117%</em></button>
+    <button class="mbtn" data-m="bill" type="button" role="tab"><span class="mk">02 · avg ticket</span><b>Average bill</b><em>+32%</em></button>
+    <button class="mbtn" data-m="cnt" type="button" role="tab"><span class="mk">03 · tables served</span><b>Bills / month</b><em>+87%</em></button>
    </div>
 
-   <div class="phase-chart" id="chartGrid" aria-label="Google Ads performance by phase"></div>
+   <div class="trajectory" id="chartGrid" aria-label="Monthly performance across 2026"></div>
    <p class="chart-note mono" id="chartNote"></p>
 
    <div class="growth-metrics stagger">
-    <div><span class="from">738 / day</span><strong>3,715</strong><small>reach / day · ×5 over 56 days</small></div>
-    <div><span class="from">7.3 / day</span><strong>9.3</strong><small>tracked actions / day · ×1.3</small></div>
-    <div><span class="from">4.88%</span><strong>2.03%</strong><small>CTR · broad match, flat budget</small></div>
+    <div><span class="from">39,234 PLN</span><strong>84,994 PLN</strong><small>best month · October · +117% vs the April low</small></div>
+    <div><span class="from lead">1 Jan - 16 Dec 2026</span><strong>719k PLN</strong><small>booked this year · 6,702 bills</small></div>
+    <div><span class="from lead">last 12 months</span><strong>10,204</strong><small>guests served · 4.5 stars held</small></div>
    </div>
 
    <div class="ba-block">
@@ -2688,45 +2705,74 @@ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.docum
   var rt=null; addEventListener('resize',function(){ hideRadial(); clearTimeout(rt); rt=setTimeout(buildGraph,180); },{passive:true});
 
   /* ---------- SWAGATH GROWTH CHART ---------- */
-  var PHASES=[
-    {k:'Launch',s:'20-31 Jul',imp:738,act:7.3,ctr:4.88},
-    {k:'Scale',s:'August',imp:1648,act:9.2,ctr:3.55},
-    {k:'Drift',s:'1-10 Sep',imp:3715,act:9.3,ctr:2.03},
-    {k:'After',s:'11-13 Sep',imp:1627,act:null,ctr:2.30,opt:true}
-  ];
-  var METRICS={
-    imp:{max:4000,fmt:function(v){return v.toLocaleString();},note:'Impressions per day rose 5× while the budget held flat. Visibility is not the same as customers.'},
-    act:{max:11,fmt:function(v){return v;},note:'Tracked customer actions per day, calls, direction requests, menu views, not orders. Grew ~1.3× despite 5× the reach. Actions for 11-13 Sep had not reported at time of writing.'},
-    ctr:{max:5.5,fmt:function(v){return v+'%';},note:'Click-through rate fell 58% as broad match bought cheaper, less relevant clicks. The correction phase pulls it back up.'}
+  var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var SERIES={
+    rev:{ v:[46446,47053,43215,39234,54106,65830,76226,76166,77916,84994,70805,71500],
+          proj:11, min:30000, max:90000, lo:3, hi:9,
+          fmt:function(x){return Math.round(x/1000)+'k';},
+          note:'Monthly gross sales. The April low (39k PLN) is where the rebuild started; by October sales hit 85k PLN, up 117 percent, and held through the autumn. December shown on pace.' },
+    bill:{ v:[108.52,100.33,105.92,96.87,113.67,100.20,100.56,106.08,108.82,112.72,113.29,128.25],
+           proj:-1, min:90, max:135, lo:3, hi:11,
+           fmt:function(x){return Math.round(x);},
+           note:'Average bill per table, in PLN. Guests spend more per visit now, from about 97 PLN in April to 128 PLN in December, up 32 percent.' },
+    cnt:{ v:[428,469,408,405,476,657,758,718,716,754,625,558],
+          proj:11, min:350, max:800, lo:3, hi:6,
+          fmt:function(x){return Math.round(x);},
+          note:'Bills per month, the number of tables served. Roughly doubled from the spring floor (about 405) to the summer peak (758). December shown on pace.' }
   };
   var grid=document.getElementById('chartGrid');
   if(grid){
-    PHASES.forEach(function(ph){ var col=document.createElement('div'); col.className='col'+(ph.opt?' opt':'');
-      col.innerHTML='<div class="plot"><div class="barfill"><span class="val"></span></div></div><div class="xl"><b>'+ph.k+'</b><span>'+ph.s+'</span></div>'; grid.appendChild(col); });
-    var cols=Array.prototype.slice.call(grid.children);
-    function renderChart(m){ var mx=METRICS[m].max;
-      cols.forEach(function(col,i){ var ph=PHASES[i], v=ph[m], fill=col.querySelector('.barfill'), val=col.querySelector('.val'); col.classList.remove('shown');
-        if(v==null){ fill.style.height='0'; val.textContent='-'; } else { fill.style.height=Math.max(3,(v/mx*100))+'%'; val.textContent=METRICS[m].fmt(v); }
-        setTimeout(function(){ col.classList.add('shown'); },430); });
-      document.getElementById('chartNote').textContent=METRICS[m].note;
+    var W=1000,H=380,pL=48,pR=48,pT=56,pB=48, iW=W-pL-pR, iH=H-pT-pB, baseY=pT+iH;
+    function renderChart(m){
+      var s=SERIES[m], n=s.v.length;
+      var X=function(i){ return pL+iW*(i/(n-1)); };
+      var Y=function(v){ return pT+iH*(1-(v-s.min)/(s.max-s.min)); };
+      var solidN = s.proj>=0 ? s.proj-1 : n-1;
+      var dSolid='', i;
+      for(i=0;i<=solidN;i++){ dSolid += (i?'L':'M')+X(i).toFixed(1)+' '+Y(s.v[i]).toFixed(1); }
+      var dProj='';
+      if(s.proj>=0){ for(i=solidN;i<n;i++){ dProj += (i===solidN?'M':'L')+X(i).toFixed(1)+' '+Y(s.v[i]).toFixed(1); } }
+      var dArea = dSolid+'L'+X(solidN).toFixed(1)+' '+baseY.toFixed(1)+'L'+X(0).toFixed(1)+' '+baseY.toFixed(1)+'Z';
+      var mons='';
+      for(i=0;i<n;i++){ var on=(i===s.lo||i===s.hi); var q=(i===0||i===3||i===6||i===9||i===n-1);
+        mons+='<text class="tr-mon'+(on?' on':'')+(q?' q':'')+'" x="'+X(i).toFixed(1)+'" y="'+(H-12)+'" text-anchor="middle">'+MON[i].toUpperCase()+'</text>'; }
+      function dot(i,cls){ return '<circle class="tr-dot'+(cls?' '+cls:'')+'" cx="'+X(i).toFixed(1)+'" cy="'+Y(s.v[i]).toFixed(1)+'" r="6"/>'; }
+      function lab(i,peak){ var vy=Y(s.v[i]); return '<text class="tr-val'+(peak?' peak':'')+'" x="'+X(i).toFixed(1)+'" y="'+(vy-20).toFixed(1)+'" text-anchor="middle">'+s.fmt(s.v[i])+'</text>'
+          +'<text class="tr-cap" x="'+X(i).toFixed(1)+'" y="'+(vy-38).toFixed(1)+'" text-anchor="middle">'+MON[i].toUpperCase()+'</text>'; }
+      var svg='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Monthly trajectory">'
+        +'<path class="tr-area" d="'+dArea+'"/>'
+        +'<path class="tr-line" d="'+dSolid+'"/>'
+        +(dProj?'<path class="tr-line proj" d="'+dProj+'"/>':'')
+        +mons
+        +dot(s.lo)+dot(s.hi,'peak')+(s.proj>=0?dot(n-1,'proj'):'')
+        +lab(s.lo,false)+lab(s.hi,true)
+        +'</svg>';
+      grid.classList.remove('go');
+      grid.innerHTML=svg;
+      var line=grid.querySelector('.tr-line:not(.proj)');
+      if(line){ var len=line.getTotalLength(); line.style.strokeDasharray=len; line.style.strokeDashoffset=len;
+        void grid.offsetWidth;
+        requestAnimationFrame(function(){ grid.classList.add('go'); line.style.strokeDashoffset='0'; }); }
+      else { grid.classList.add('go'); }
+      var note=document.getElementById('chartNote'); if(note) note.textContent=s.note;
       document.querySelectorAll('.mbtn').forEach(function(b){ b.classList.toggle('active',b.dataset.m===m); });
     }
     var chartDone=false;
     document.getElementById('metricBtns').addEventListener('click',function(e){ var b=e.target.closest('.mbtn'); if(b){ chartDone=true; renderChart(b.dataset.m); } });
-    if('IntersectionObserver' in window && !reduce){ new IntersectionObserver(function(en){ en.forEach(function(e){ if(e.isIntersecting&&!chartDone){ chartDone=true; renderChart('imp'); } }); },{threshold:.2}).observe(grid); }
-    else renderChart('imp');
+    if('IntersectionObserver' in window && !reduce){ new IntersectionObserver(function(en){ en.forEach(function(e){ if(e.isIntersecting&&!chartDone){ chartDone=true; renderChart('rev'); } }); },{threshold:.2}).observe(grid); }
+    else renderChart('rev');
     /* safety net: guarantee a first render even if the observer never fires (chart already in view, throttled pane, etc.) */
-    setTimeout(function(){ if(!chartDone){ chartDone=true; renderChart('imp'); } },1400);
+    setTimeout(function(){ if(!chartDone){ chartDone=true; renderChart('rev'); } },1400);
   }
 
   /* ---------- BEFORE / AFTER DASHBOARD ---------- */
   var CH=[
     {k:'Website', before:['Offline · 500 error',false], after:['Live + ordering',true,'order.swagath.pl']},
-    {k:'Google Ads', before:['Not running',false], after:['5× reach · corrected',true,'measured 56 days']},
-    {k:'Meta Ads', before:['Not running',false], after:['Live · strong cost-per-lead',true,'Instagram + Facebook']},
-    {k:'Instagram', before:['~0.6% engagement',false], after:['4× / week engine',true,'bilingual PL / EN']},
-    {k:'Reviews', before:['Undefended',false], after:['4.5 stars held',true,'response system']},
-    {k:'Ordering', before:['Inactive · zero',false], after:['Activated',true,'new revenue channel']}
+    {k:'Google listing', before:['"Temporarily closed"',false], after:['Open · on Maps',true,'25,191 views / week']},
+    {k:'Online ordering', before:['Inactive · zero',false], after:['Activated',true,'new revenue channel']},
+    {k:'Google Ads', before:['Not running',false], after:['5.48 PLN / result',true,'flat 83 PLN / day']},
+    {k:'Instagram', before:['~0.6% engagement',false], after:['Content engine',true,'bilingual PL / EN']},
+    {k:'Reviews', before:['Undefended',false], after:['4.5 stars · 825',true,'answered + appeals']}
   ];
   var baGrid=document.getElementById('baGrid');
   if(baGrid){
@@ -3603,19 +3649,29 @@ html[data-theme="light"] .gbname{color:#171410}
 
 /* ---------- case study + growth (before/after = red -> green) ---------- */
 html[data-theme="light"] .case{background:#EDE7D9;color:#171410}
-html[data-theme="light"] .case .orange,html[data-theme="light"] .phase-chart .col.opt .xl b{color:#D8321B !important}
+html[data-theme="light"] .case .orange{color:#D8321B !important}
 html[data-theme="light"] .growth-chart{background:#F5F0E3;border-color:#171410}
 html[data-theme="light"] .growth-metrics{border-color:#171410}
 html[data-theme="light"] .growth-metrics>div{border-color:#171410}
 html[data-theme="light"] .growth-metrics .from{color:#D8321B}
+html[data-theme="light"] .growth-metrics .from.lead{color:#8a8172}
 html[data-theme="light"] .growth-metrics strong{color:#0E9F5D}
 html[data-theme="light"] .metric-toggle .mbtn{border-color:#171410;color:#171410}
-html[data-theme="light"] .metric-toggle .mbtn.active{background:#171410;color:#EDE7D9}
-html[data-theme="light"] .phase-chart{border-color:#171410}
-html[data-theme="light"] .phase-chart .col{border-color:#171410}
-html[data-theme="light"] .phase-chart .barfill{background:#1B3A6B}
-html[data-theme="light"] .phase-chart .col.opt .barfill{background:#D8321B}
-html[data-theme="light"] .phase-chart .val{color:#171410}
+html[data-theme="light"] .metric-toggle .mbtn .mk{color:#8a8172}
+html[data-theme="light"] .metric-toggle .mbtn em{color:#D8321B}
+html[data-theme="light"] .metric-toggle .mbtn.active{background:#171410;color:#F5F0E3;box-shadow:7px 7px 0 #D8321B}
+html[data-theme="light"] .metric-toggle .mbtn.active .mk{color:#EDE7D9a0}
+html[data-theme="light"] .metric-toggle .mbtn.active em{color:#F5F0E3}
+html[data-theme="light"] .trajectory{border-color:#171410}
+html[data-theme="light"] .tr-area{fill:#1B3A6B}
+html[data-theme="light"] .trajectory.go .tr-area{opacity:.1}
+html[data-theme="light"] .tr-line{stroke:#1B3A6B}
+html[data-theme="light"] .tr-dot{stroke:#171410;fill:#F5F0E3}
+html[data-theme="light"] .tr-dot.peak{stroke:#D8321B;fill:#D8321B}
+html[data-theme="light"] .tr-dot.proj{fill:#F5F0E3;stroke:#1B3A6B}
+html[data-theme="light"] .tr-val{fill:#171410}
+html[data-theme="light"] .tr-val.peak{fill:#D8321B}
+html[data-theme="light"] .tr-mon.on{fill:#171410}
 html[data-theme="light"] .ba-grid,html[data-theme="light"] .ba-cell{border-color:#171410}
 html[data-theme="light"] .ba-cell .ch .d{border-color:#171410;background:#c9bfa4}
 html[data-theme="light"] .ba-cell.good .ch .d{background:#0E9F5D;border-color:#0E9F5D}
